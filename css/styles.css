@@ -1,13 +1,27 @@
-body{
-    margin: 0;
+a:link {
+    color:black;
 }
 
-.navbar {
-    background-color: grey;
-    display: flex;
-    justify-content: space-between; /* Home left, arrows right */
-    align-items: center;
-    padding: 0.75rem 1rem;
+a:visited {
+    color: black;
+}
+
+a:hover {
+    color: rgb(179, 163, 163);
+}
+
+.page {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 0.2rem solid black;
+}
+
+body{
+    background-color: rgb(238, 240, 243);
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    margin-left: 8rem;
+    margin-right: 8rem;
 }
 
 .nav-arrows {
@@ -16,7 +30,7 @@ body{
 }
 
 .nav-btn {
-    background-color: #555;
+    background-color: #8a8a8a;
     color: white;
     border: none;
     padding: 0.5rem 1rem;
@@ -28,23 +42,31 @@ body{
 }
 
 .nav-btn:hover {
-    background-color: #333;
+    background-color: #6c6767;
+}
+.navbar {
+    background-color: rgb(175, 175, 175);
+    display: flex;
+    justify-content: space-between; /* Home left, arrows right */
+    align-items: center;
+    padding: 0.75rem 1rem;
 }
 
-.grid-container {
+.header {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-    grid-template-rows: 0.25fr 10rem 30rem 10rem;
-    column-gap: 0;     /* Gaps between each grid */
-    row-gap: 0;
-    background-color: rgb(255, 255, 255);
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 5rem auto;
+    background-color: rgb(79, 140, 221);
+    color: aliceblue;
+    border-top: 0.2rem solid black;
+    border-bottom: 0.2rem solid black;
 }
 
-header {
-    grid-column: 1/5;
-    grid-row: 1;
-    margin-left: 1rem;
-    background-color: rgb(247, 250, 253);
+.nscc {
+    grid-column: 3;
+    justify-self: center;
+    margin: auto;
+    /* align-self: start; */
 }
 
 h1 {
@@ -53,42 +75,195 @@ h1 {
     margin-top: 16px;
     margin-left: 20px;
     margin-bottom: 0;
+    grid-column: 1 / 3; /* Makes it so my names goes across both blocks */
 }
 
-.education {    
+h2 {
+    margin-bottom: 0.5rem;
+}
+
+h3 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+h4{
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+} 
+p {
+    margin-top: 0;
+}
+
+.subtitle {
     grid-column: 1/3;
-    grid-row: 2/3;
-    font-size: 1.25rem;  
+    grid-row: 2;
+    margin-left: 1.25rem;
+    margin-top: 0;
 }
 
-.jobs {
-    grid-column: 3/5;
-    grid-row: 2/3;
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(10rem, auto) minmax(30rem, auto) auto;
+    column-gap: 0;     /* Gaps between each grid */
+    row-gap: 0;
+    background-color: rgb(255, 255, 255);
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+}
+
+.about {
+    grid-column: 1/3;
+    grid-row: 1;
     font-size: 1.25rem;
 }
 
+.education {    
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 1.25rem;
+    padding-right: 0.125rem;  
+}
+
+.jobs {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.25rem;
+    padding-left: 1.25rem;
+}
+
 .profilePhoto {
-    grid-column: 5;
-    grid-row: 1/5;
     background-color: rgb(22, 56, 83);
     margin: 0;
     place-items: center;
-    padding: 0.25rem;
     font-size: 6rem;
 }
 
 .contactInfo {
-    grid-column: 5;
-    grid-row: 2/4;
     background-color: rgb(22, 56, 83);
-    margin: 16px 40px;
+    margin:0;
     place-items: center;
     font-size: 1.25rem;
+    padding: 1rem;
 }
 
 
-.about {
-    grid-column: 5;
-    grid-row: 3;
-    font-size: 1.25rem;
+@media (max-width: 1214px) {
+    h1 {
+        font-size: 3rem;
+        height: 20px;
+    }
+
+    .nscc img {
+        max-width: 80%;
+        height: auto;
+    }
+
+    body{
+    margin-left: 5rem;
+    margin-right: 5rem;
+    }
+
+    .header {
+        grid-template-rows: 4rem auto;
+    }
+}
+
+@media (max-width: 984px) {
+
+    body{
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+
+        .grid-container {
+        grid-template-columns: auto;
+        grid-template-rows: auto auto auto;
+    }
+
+    .about {
+        grid-column:1;
+        grid-row:1;
+    }
+
+    .education {
+        grid-column: 1;
+        grid-row: 2;
+        padding-right: 0;
+    }
+
+    .jobs {
+        grid-column: 1;
+        grid-row:3;
+        padding-left: 0;
+    }
+
+    .header {
+        grid-template-rows: 3rem auto;
+    }
+
+    .nscc {
+        display: block;
+        grid-row: 1 / 3;
+    }
+    .nscc img {
+        max-width: 70%;
+    }
+}
+@media (max-width: 560px) {
+
+    h1 {
+        font-size: 1.25rem;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .nscc img {
+        max-width: 60%;
+        height: auto;
+    }
+
+    .grid-container {
+        grid-template-columns: auto;
+        grid-template-rows: auto auto auto;
+    }
+
+    body{
+        margin-top: 0.25rem;
+        margin-left: 0.125rem;
+        margin-right: 0.125rem;
+    }
+
+    .about {
+        font-size: 0.75rem;
+    }
+
+    .education {
+        font-size: 0.75rem;
+    }
+
+    .jobs {
+        font-size: 0.75rem;
+    }
+
+    .profilePhoto div i{
+        display: grid;
+        padding-top: 0.25rem;
+        place-items: bottom;
+        font-size: 2rem;
+    }
+    .contactInfo{
+        padding-top: 0.25rem;
+        font-size: 0.75rem;
+    }
+    .contactInfo h2 {
+        margin-top: 0;
+    }
+
 }
