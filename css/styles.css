@@ -1,15 +1,5 @@
-.sansation-regular {
-  font-family: "Sansation", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-a:link {
+a:link, a:visited {
     color:black;
-}
-
-a:visited {
-    color: black;
 }
 
 a:hover {
@@ -87,9 +77,6 @@ h1 {
 .grid-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: minmax(auto, auto) minmax(auto, auto) auto auto;
-    column-gap: 0;     /* Gaps between each grid */
-    row-gap: 0;
     background-color: rgb(255, 255, 255);
     padding-left: 1.6rem;
     padding-right: 1.6rem;
@@ -120,7 +107,6 @@ p {
 .sample-grid {
     display: grid;
     grid-template-columns: minmax(auto, 22rem) minmax(0, 1fr) minmax(0, 1fr);
-    grid-row: auto auto auto auto;
     gap: 1rem;
     margin: 1rem;
     padding: 1.25rem;
@@ -161,43 +147,45 @@ p {
 .nscc {
     grid-column: 3;
     justify-self: center;
-    margin: auto;
 }
 
 
 .about {
     grid-column: 1/3;
     grid-row: 1;
-    font-size: 1.25rem;
 }
 
 .education {    
     grid-column: 1;
     grid-row: 2;
-    font-size: 1.25rem;
     padding-right: 0.125rem;  
 }
 
 .jobs {
     grid-column: 2;
     grid-row: 2;
-    font-size: 1.25rem;
     padding-left: 1.25rem;
 }
 
+.about, .education, .jobs {
+    font-size: 1.25rem;
+}
+
 .profilePhoto {
-    background-color: rgb(22, 56, 83);
-    margin: 0;
     place-items: center;
     font-size: 6rem;
 }
 
 .contactInfo {
-    background-color: rgb(22, 56, 83);
-    margin:0;
     place-items: center;
     font-size: 1.25rem;
     padding: 1rem;
+    text-align: center;
+}
+
+.profilePhoto, .contactInfo {
+    background-color: rgb(22, 56, 83);
+    margin:0;
 }
 
 
@@ -205,7 +193,6 @@ p {
 
     h1 {
         font-size: 3rem;
-        height: 20px;
     }
 
     .nscc img {
@@ -223,20 +210,13 @@ p {
     }
 
     .sample-grid {
-        display: grid;
         grid-template-columns: minmax(auto, 18rem) auto;
     }
     .sample {
-        display: grid;
-        padding: 0.5rem;
         grid-column: 1/3;
-        grid-template-columns: subgrid;
-        border: 0.2rem solid black;
-        border-radius: 0.5rem;
     }
 
     .sample h2 {
-        grid-row: 1;
         font-size: 1.75rem;
     }
     .sample p {
@@ -247,11 +227,7 @@ p {
     .slot {
         grid-column: 2;
     }
-    .slot img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-    }
+
 }
 
 @media (max-width: 984px) {
@@ -265,7 +241,6 @@ p {
     }
     .grid-container {
         grid-template-columns: auto;
-        grid-template-rows: auto auto auto;
     }
     
     .sample-grid {
@@ -274,21 +249,8 @@ p {
 
     .sample {
         grid-column: 1;
-        /* grid-row: 1; */
     }
-    .sample h2 {
-        grid-row: 1;
-        font-size: 1.75rem;
-    }
-    .sample p {
-        grid-column: 1;
-        grid-row: 2/4;
-        font-size: 1.25rem;
-    }
-    .slot {
-        grid-column: 2;
-        /* grid-row: 1/2; */
-    }
+
     .slot img {
         width: 85%;
         margin: 0 auto;
@@ -296,12 +258,9 @@ p {
 
     .about {
         grid-column:1;
-        grid-row:1;
     }
 
     .education {
-        grid-column: 1;
-        grid-row: 2;
         padding-right: 0;
     }
 
@@ -339,14 +298,7 @@ p {
 
     .nscc img {
         max-width: 60%;
-        height: auto;
     }
-
-    .grid-container {
-        grid-template-columns: auto;
-        grid-template-rows: auto auto auto;
-    }
-    
 
     body{
         margin-top: 0.25rem;
@@ -354,15 +306,7 @@ p {
         margin-right: 0.125rem;
     }
 
-    .about {
-        font-size: 0.75rem;
-    }
-
-    .education {
-        font-size: 0.75rem;
-    }
-
-    .jobs {
+    .about, .education, .jobs{
         font-size: 0.75rem;
     }
 
