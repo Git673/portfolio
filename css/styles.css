@@ -92,6 +92,7 @@ h1 {
 h2 {
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
+    font-size: 2.25rem;
 }
 
 h3 {
@@ -106,17 +107,16 @@ h4{
 
 p {
     margin-top: 0;
+    font-size: 1.5rem;
 }
 
 .sample-grid {
     display: grid;
-    grid-template-columns: minmax(auto, 18rem) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(auto, 22rem) minmax(0, 1fr) minmax(0, 1fr);
     grid-row: auto auto auto auto;
     gap: 1rem;
     margin: 1rem;
     padding: 1.25rem;
-    /* border: 0.125rem solid black;
-    border-radius: 0.5rem; */
 }
 
 .sample {
@@ -135,7 +135,8 @@ p {
 .slot {
     text-align: center;
     margin: 0;
-    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
     justify-self: center;
 }
 .slot img {
@@ -193,6 +194,7 @@ p {
 
 
 @media (max-width: 1214px) {
+
     h1 {
         font-size: 3rem;
         height: 20px;
@@ -211,6 +213,37 @@ p {
     .header {
         grid-template-rows: 4rem auto;
     }
+
+    .sample-grid {
+        display: grid;
+        grid-template-columns: minmax(auto, 18rem) auto;
+    }
+    .sample {
+        display: grid;
+        padding: 0.5rem;
+        grid-column: 1/3;
+        grid-template-columns: subgrid;
+        border: 0.2rem solid black;
+        border-radius: 0.5rem;
+    }
+
+    .sample h2 {
+        grid-row: 1;
+        font-size: 1.75rem;
+    }
+    .sample p {
+        grid-column: 1;
+        grid-row: 2/4;
+        font-size: 1.25rem;
+    }
+    .slot {
+        grid-column: 2;
+    }
+    .slot img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
 }
 
 @media (max-width: 984px) {
@@ -222,10 +255,35 @@ p {
     h1 {
         font-size: 2rem;
     }
-
-        .grid-container {
+    .grid-container {
         grid-template-columns: auto;
         grid-template-rows: auto auto auto;
+    }
+    
+    .sample-grid {
+        grid-template-columns: auto;
+    }
+
+    .sample {
+        grid-column: 1;
+        /* grid-row: 1; */
+    }
+    .sample h2 {
+        grid-row: 1;
+        font-size: 1.75rem;
+    }
+    .sample p {
+        grid-column: 1;
+        grid-row: 2/4;
+        font-size: 1.25rem;
+    }
+    .slot {
+        grid-column: 2;
+        /* grid-row: 1/2; */
+    }
+    .slot img {
+        width: 85%;
+        margin: 0 auto;
     }
 
     .about {
@@ -263,6 +321,10 @@ p {
         font-size: 1.25rem;
     }
 
+    h3, h4 {
+        font-size: 1rem;
+    }
+
     .subtitle {
         font-size: 0.75rem;
     }
@@ -276,6 +338,7 @@ p {
         grid-template-columns: auto;
         grid-template-rows: auto auto auto;
     }
+    
 
     body{
         margin-top: 0.25rem;
@@ -306,6 +369,14 @@ p {
     }
     .contactInfo h2 {
         margin-top: 0;
+    }
+
+    .sample h2 {
+        font-size: 1rem;
+    }
+
+    .sample p {
+        font-size: 0.75rem;
     }
 
 }
